@@ -660,6 +660,7 @@ export default function App() {
     );
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#studio-main">Skip to content</a>
       <aside className="sidebar">
         <div className="brand-lockup">
           <div className="brand-mark">S</div>
@@ -681,11 +682,14 @@ export default function App() {
           </div>
           <span className="chevron">⌄</span>
         </div>
-        <nav>
+        <nav aria-label="Workspace sections">
           {nav.map(n => (
             <button
               key={n.name}
               className={'nav-item ' + (section === n.name ? 'selected' : '')}
+              aria-current={section === n.name ? 'page' : undefined}
+              aria-label={n.name}
+              title={n.name}
               onClick={() => setSection(n.name)}
             >
               <span className="nav-icon">{n.icon}</span>
@@ -737,7 +741,7 @@ export default function App() {
           </div>
         </div>
       </aside>
-      <main className="main-content">
+      <main className="main-content" id="studio-main" tabIndex={-1}>
         <header className="topbar">
           <div className="breadcrumb">
             Studio <span>/</span> <b>{section}</b>
@@ -758,7 +762,7 @@ export default function App() {
             >
               ⟳
             </button>
-            <div className="top-avatar">
+            <div className="top-avatar" aria-hidden="true">
               {(user.name || user.email || 'S').slice(0, 1).toUpperCase()}
             </div>
           </div>
@@ -767,7 +771,7 @@ export default function App() {
           <div className="page-heading">
             <div>
               <div className="eyebrow">
-                SATURDAY, 24 OCTOBER 2026{' '}
+                SNAPSHOT WORKSPACE{' '}
                 <span className="heading-divider">/</span> WORKSPACE OVERVIEW
               </div>
               <h1>
